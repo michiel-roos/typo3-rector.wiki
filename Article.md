@@ -13,12 +13,12 @@ Wouldn’t it be great if we had a helping hand that would take away all the ted
 > Without work, instantly, so they can focus on what they love most - thinking about algorithms and writing fresh code.
 
 ### How does Rector work?
-* First Rector finds all files it needs to work on. It also loads all 'rectors' it needs to run. Rector will know what to when you provide it a configuration file to work with.
-* It will then iterate over all the files it finds and apply all relevant rectors to each file. 
+* First Rector finds all files it needs to work on. It also loads all "rules" it needs to run. Rector will know what to do when you provide it a configuration file to work with.
+* It will then iterate over all the files it should find and apply all defined "rules" to each file. 
 
-A 'rector' in this context is a single PHP class that modifies 1 thing (like change a class name). Currently there are over 500 such rules for various PHP-style and PHP framework changes.
+A "rule" in this context is a single PHP class that modifies 1 thing (like change a class name). Currently there are over 500 such rules for various PHP-style and PHP framework changes shipped with the Rector library itself.
 
-Under the hood Rector will parse each file into an AST ([abstract syntax tree](https://github.com/nikic/PHP-Parser)) that supports altering properties of code and then writing it back to a valid PHP file. This all works with properties we as mortal developers can understand. So no magic Regular Expressions are used.
+Under the hood Rector will parse each file into an AST ([abstract syntax tree](https://github.com/nikic/PHP-Parser)) that supports altering properties of code and then writing it back to a valid PHP file. This all works with patterns we as mortal developers can understand. So no magic Regular Expressions are in place.
 
 ## Code examples
 One or two examples of fixing real code segments from actual projects.
