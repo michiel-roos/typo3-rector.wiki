@@ -42,6 +42,33 @@ class InArrayViewHelper extends \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHel
     }
 }
 ```
+What´s "wrong" with this code? Well, it depends on the context. But, if we assume you would like to have this code ready for TYPO3 version 10 you should move the render method arguments to the method initializeArguments and you should rename the namespace \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper to \TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper. And we are not taking about the superfluous else statement and not having Type Declarations. That´s another story. Do you like to do these changes manually? We don´t. So let Rector do the work for us and apply the "rules" MoveRenderArgumentsToInitializeArgumentsMethodRector and  RenameClassMapAliasRector for Version 9.5 and Rector transforms this code for us to the following one:
+```php
+class InArrayViewHelper extends \TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper
+{
+    public function initializeArguments(): void
+    {
+        $this->registerArgument('uid', 'int', 'the uid', true);
+        $this->registerArgument('arrayToCheckAgainst', 'array', 'the array to check for the given $uid', true);
+    }
+
+    /**
+     * Checks if given $uid is in a given $array
+     *
+     * @return bool
+     */
+    public function render()
+    {
+        $uid = $this->arguments['uid'];
+        $arrayToCheckAgainst = $this->arguments['arrayToCheckAgainst'];
+        if (in_array($uid, $arrayToCheckAgainst)) {
+           return true;
+        } else {
+           return false;
+        }
+    }
+}
+```
 
 
 ## So TYPO3 migrations are now automated?
