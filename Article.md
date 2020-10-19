@@ -16,16 +16,29 @@ Wouldn’t it be great if we had a helping hand that would take away all the ted
 * First Rector finds all files it needs to work on. It also loads all 'rectors' it needs to run. Rector will know what to when you provide it a configuration file to work with.
 * It will then iterate over all the files it finds and apply all relevant rectors to each file. 
 
-A 'rector' in this context is a single PHP class that modifies 1 thing (like change a class name).
+A 'rector' in this context is a single PHP class that modifies 1 thing (like change a class name). Currently there are over 500 such rules for various PHP-style and PHP framework changes.
 
 Under the hood Rector will parse each file into an AST ([abstract syntax tree](https://github.com/nikic/PHP-Parser)) that supports altering properties of code and then writing it back to a valid PHP file. This all works with properties we as mortal developers can understand. So no magic Regular Expressions are used.
 
 ## Code examples
 One or two examples of fixing real code segments from actual projects.
 
-## Outlook
-* Better coverage of breaking changes and deprecations.
-* TYPO3 rector road map. Make use of a binary distribution that avoids library conflicts with your existing installation.
+## So TYPO3 migrations are now automated?
+Well, no. During the 2019 TYPO3 camp Rein Ruhr [Sebastian Schreiber](https://twitter.com/schreiberten) demonstrated the power of Rector to the TYPO3 community. We were all amazed at the possibilities. During the camp we decided that we need rectors for each breaking change and deprecation in TYPO3. It did not take long to hack together a script that imported all changelog entries into Github as issues. And so it began!
 
-## We can use some help!
-Help us create rectors for TYPO3. Here's is where you need to go to help out: slack / github / ?
+At this moment there are [about 69 rectors available for TYPO3](https://github.com/sabbelasichon/typo3-rector/blob/master/docs/all_rectors_overview.md). This is a great start! 
+
+This means you can now replace all those instances of `PATH_thisScript` with `Environment::getCurrentScript()` in seconds without ever opening a single file.
+
+We're working on adding more rectors each day. We also are working on creating a binary distribution of typo3-rector so we can install it in any TYPO3 project without any composer requirement issues.
+
+## We need you!
+There are still [over 500 issues open](https://github.com/sabbelasichon/typo3-rector/issues) however. If you want to help out, you're more than welcome.
+
+Do this:
+
+
+blah 
+
+@slack channel?
+
