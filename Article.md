@@ -86,7 +86,26 @@ final class SomeService
      * @var \Ssch\TYPO3Rector\Tests\Rector\Annotation\Source\InjectionClass
      * @inject
      */
-    public $inject2;
+    protected $injectMe;
+}
+```
+
+So we guess, everyone knows that TYPO3 switched to Doctrine Annotations on the one hand and you should better use either constructor injection or setter injection. Again, if you have only one class, this change is not a problem. But most of the time you have hundreds of them and you have to remember what to do. This is cumbersome and error prone. So let´s run Rector for us with the InjectAnnotationRector and you get this:
+```php
+
+use Ssch\TYPO3Rector\Tests\Rector\Annotation\Source\InjectionClass;
+
+final class SomeInjectClass
+{
+    /**
+     * @var \Ssch\TYPO3Rector\Tests\Rector\Annotation\Source\InjectionClass
+     */
+    protected $injectMe;
+
+    public function injectInjectMe(InjectionClass $inject): void
+    {
+        $this->inject = $inject;
+    }
 }
 ```
 
