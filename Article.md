@@ -8,7 +8,17 @@ That's great! So now you may have just discovered you need to go over 1200 files
 Wouldn’t it be great if we had a helping hand that would take away all the tedious work of changing our code base while keeping us informed about all the changes to stay up to date at the same time?
 
 ## Rector to the rescue
+[Rector](https://getrector.org/) aims to provide instant upgrades and instant refactoring of any PHP 5.3+ code. Rectors mission is
+> To help every developer in the planet with fresh or legacy PHP code to use the latest PHP, the most advanced version of their favorite framework and the latest craftsman patterns there will be.
+> Without work, instantly, so they can focus on what they love most - thinking about algorithms and writing fresh code.
 
+### How does Rector work?
+* First Rector finds all files it needs to work on. It also loads all 'rectors' it needs to run. Rector will know what to when you provide it a configuration file to work with.
+* It will then iterate over all the files it finds and apply all relevant rectors to each file. 
+
+A 'rector' in this context is a single PHP class that modifies 1 thing (like change a class name).
+
+Under the hood Rector will parse each file into an AST ([abstract syntax tree](https://github.com/nikic/PHP-Parser)) that supports altering properties of code and then writing it back to a valid PHP file. This all works with properties we as mortal developers can understand. So no magic Regular Expressions are used.
 
 ## Code examples
 One or two examples of fixing real code segments from actual projects.
