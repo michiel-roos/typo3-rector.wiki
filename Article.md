@@ -20,8 +20,29 @@ A "rule" in this context is a single PHP class that modifies 1 thing (like chang
 
 Under the hood Rector will parse each file into an AST ([abstract syntax tree](https://github.com/nikic/PHP-Parser)) that supports altering properties of code and then writing it back to a valid PHP file. This all works with patterns we as mortal developers can understand. So no magic Regular Expressions are in place.
 
-## Code examples
-One or two examples of fixing real code segments from actual projects.
+## Rector in Action 
+Let´s see some "rules" in action. Let´s say you have a Fluid ViewHelper looking like this
+```php
+class InArrayViewHelper extends \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper
+{
+    /**
+     * Checks if given $uid is in a given $array
+     *
+     * @param int $uid the uid
+     * @param array $arrayToCheckAgainst the array to check for the given $uid
+     * @return bool
+     */
+    public function render($uid, array $arrayToCheckAgainst)
+    {
+        if (in_array($uid, $arrayToCheckAgainst)) {
+           return true;
+        } else {
+           return false;
+        }
+    }
+}
+```
+
 
 ## So TYPO3 migrations are now automated?
 Well, no. During the 2019 TYPO3 camp Rein Ruhr [Sebastian Schreiber](https://twitter.com/schreiberten) demonstrated the power of Rector to the TYPO3 community. We were all amazed at the possibilities. During the camp we decided that we need rectors for each breaking change and deprecation in TYPO3. It did not take long to hack together a script that imported all changelog entries into Github as issues. And so it began!
