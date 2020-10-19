@@ -113,7 +113,7 @@ Cool. Next one...
 ## So TYPO3 migrations are now automated?
 Well, no. First of all, TYPO3 is more than just PHP code. We have TypoScript, Fluid, nowadays Yaml, Json. And there are still a lot of changes not reflected in an appropriate Rector rule. During the 2019 TYPO3 camp Rhein Ruhr Essen [Sebastian Schreiber](https://twitter.com/schreiberten) demonstrated the power of Rector to the TYPO3 community. We were all amazed at the possibilities. During the camp we decided that we need "rules" for each breaking change and deprecation in TYPO3. It did not take long to hack together a script that imported all changelog entries into Github as issues. And so it began!
 
-At this moment there are [about 69 rules available for TYPO3](https://github.com/sabbelasichon/typo3-rector/blob/master/docs/all_rectors_overview.md). This is a great start! 
+At this moment there are [about 69 fixed rules and a lot of configurable rules available for TYPO3](https://github.com/sabbelasichon/typo3-rector/blob/master/docs/all_rectors_overview.md). This is a great start! 
 
 We're working on adding more rules each day. We also are working on creating a binary distribution of typo3-rector so we can install it in any TYPO3 project without any composer dependency conflicts.
 
