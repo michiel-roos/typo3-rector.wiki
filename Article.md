@@ -79,13 +79,13 @@ class InArrayViewHelper extends \TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHe
 Isn´t this amazing? You don´t even have to know that these change has to be done. Your changelog resides in living code.
 
 ## So TYPO3 migrations are now automated?
-Well, no. During the 2019 TYPO3 camp Rein Ruhr [Sebastian Schreiber](https://twitter.com/schreiberten) demonstrated the power of Rector to the TYPO3 community. We were all amazed at the possibilities. During the camp we decided that we need rectors for each breaking change and deprecation in TYPO3. It did not take long to hack together a script that imported all changelog entries into Github as issues. And so it began!
+Well, no. During the 2019 TYPO3 camp Rhein Ruhr Essen [Sebastian Schreiber](https://twitter.com/schreiberten) demonstrated the power of Rector to the TYPO3 community. We were all amazed at the possibilities. During the camp we decided that we need "rules" for each breaking change and deprecation in TYPO3. It did not take long to hack together a script that imported all changelog entries into Github as issues. And so it began!
 
 At this moment there are [about 69 rectors available for TYPO3](https://github.com/sabbelasichon/typo3-rector/blob/master/docs/all_rectors_overview.md). This is a great start! 
 
 This means you can now replace all those instances of `PATH_thisScript` with `Environment::getCurrentScript()` in seconds without ever opening a single file.
 
-We're working on adding more rectors each day. We also are working on creating a binary distribution of typo3-rector so we can install it in any TYPO3 project without any composer requirement issues.
+We're working on adding more rules each day. We also are working on creating a binary distribution of typo3-rector so we can install it in any TYPO3 project without any composer requirement issues.
 
 ## We need you!
 There are still [over 500 issues open](https://github.com/sabbelasichon/typo3-rector/issues) however. If you want to help out, you're more than welcome.
