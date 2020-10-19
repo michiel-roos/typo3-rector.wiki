@@ -118,12 +118,5 @@ At this moment there are [about 69 rules available for TYPO3](https://github.com
 We're working on adding more rules each day. We also are working on creating a binary distribution of typo3-rector so we can install it in any TYPO3 project without any composer dependency conflicts.
 
 ## We need you!
-There are still [over 500 issues open](https://github.com/sabbelasichon/typo3-rector/issues) however. If you want to help out, you're more than welcome.
-
-Do this:
-
-
-blah 
-
-@slack channel?
+There are still [over 500 issues open](https://github.com/sabbelasichon/typo3-rector/issues) however. If you want to help out, you're more than welcome and let us automate the boring stuff for you and others together.
 
