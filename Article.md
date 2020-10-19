@@ -42,7 +42,13 @@ class InArrayViewHelper extends \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHel
     }
 }
 ```
-What´s "wrong" with this code? Well, it depends on the context. But, if we assume you would like to have this code ready for TYPO3 version 10 you should move the render method arguments to the method initializeArguments and you should rename the namespace \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper to \TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper. And we are not taking about the superfluous else statement and not having Type Declarations. That´s another story. Do you like to do these changes manually? We don´t. So let Rector do the work for us and apply the "rules" MoveRenderArgumentsToInitializeArgumentsMethodRector and  RenameClassMapAliasRector for Version 9.5 and Rector transforms this code for us to the following one:
+What´s "wrong" with this code? Well, it depends on the context. But, if we assume you would like to have this code ready for TYPO3 version 10 you should move the render method arguments to the method initializeArguments and you should rename the namespace \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper to \TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper. 
+
+And we are not taking about the superfluous else statement and not having Type Declarations if we would like to use modern PHP. That´s a different story. 
+
+Do you like to do these changes manually on a codebase with let´s say 40-100 ViewHelpers? We don´t. So let Rector do the heavy work for us and apply the "rules" MoveRenderArgumentsToInitializeArgumentsMethodRector and  RenameClassMapAliasRector for Version 9.5. 
+
+Rector transforms this code for us to the following one:
 ```php
 class InArrayViewHelper extends \TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper
 {
@@ -70,6 +76,7 @@ class InArrayViewHelper extends \TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHe
 }
 ```
 
+Isn´t this amazing? You don´t even have to know that these change has to be done. Your changelog resides in living code.
 
 ## So TYPO3 migrations are now automated?
 Well, no. During the 2019 TYPO3 camp Rein Ruhr [Sebastian Schreiber](https://twitter.com/schreiberten) demonstrated the power of Rector to the TYPO3 community. We were all amazed at the possibilities. During the camp we decided that we need rectors for each breaking change and deprecation in TYPO3. It did not take long to hack together a script that imported all changelog entries into Github as issues. And so it began!
