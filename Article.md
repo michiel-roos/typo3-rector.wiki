@@ -108,6 +108,7 @@ final class SomeInjectClass
     }
 }
 ```
+Cool. Next one...
 
 ## So TYPO3 migrations are now automated?
 Well, no. During the 2019 TYPO3 camp Rhein Ruhr Essen [Sebastian Schreiber](https://twitter.com/schreiberten) demonstrated the power of Rector to the TYPO3 community. We were all amazed at the possibilities. During the camp we decided that we need "rules" for each breaking change and deprecation in TYPO3. It did not take long to hack together a script that imported all changelog entries into Github as issues. And so it began!
