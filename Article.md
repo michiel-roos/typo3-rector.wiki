@@ -42,11 +42,11 @@ class InArrayViewHelper extends \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHel
     }
 }
 ```
-What´s "wrong" with this code? Well, it depends on the context. But, if we assume you would like to have this code ready for TYPO3 version 10 you should move the render method arguments to the method initializeArguments and you should rename the namespace \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper to \TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper. 
+What´s "wrong" with this code? Well, it depends on the context. But, if we assume you would like to have this code ready for TYPO3 version 10 you should move the render method arguments to the method `initializeArguments` and you should rename the namespace `\TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper` to `\TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper`. 
 
 And we are not taking about the superfluous else statement and not having Type Declarations if we would like to use modern PHP. That´s a different story. 
 
-Do you like to do these changes manually on a codebase with let´s say 40-100 ViewHelpers? We don´t. So let Rector do the heavy work for us and apply the "rules" MoveRenderArgumentsToInitializeArgumentsMethodRector and  RenameClassMapAliasRector for Version 9.5. 
+Do you like to do these changes manually on a codebase with let´s say 40-100 ViewHelpers? We don´t. So let Rector do the heavy work for us and apply the "rules" `MoveRenderArgumentsToInitializeArgumentsMethodRector` and  `RenameClassMapAliasRector` for Version 9.5. 
 
 Rector transforms this code for us to the following one:
 ```php
@@ -90,7 +90,7 @@ final class SomeService
 }
 ```
 
-So we guess, everyone knows that TYPO3 switched to Doctrine Annotations on the one hand and you should better use either constructor injection or setter injection. Again, if you have only one class, this change is not a problem. But most of the time you have hundreds of them and you have to remember what to do. This is cumbersome and error prone. So let´s run Rector for us with the InjectAnnotationRector and you get this:
+So we guess, everyone knows that TYPO3 switched to Doctrine Annotations on the one hand and you should better use either constructor injection or setter injection. Again, if you have only one class, this change is not a problem. But most of the time you have hundreds of them and you have to remember what to do. This is cumbersome and error prone. So let´s run Rector for us with the `InjectAnnotationRector` and you get this:
 ```php
 
 use Ssch\TYPO3Rector\Tests\Rector\Annotation\Source\InjectionClass;
